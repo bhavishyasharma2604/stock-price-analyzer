@@ -1,0 +1,12 @@
+# build output
+analyzer
+analyzer.exe
+*.o
+*.exe
+
+# your own downloaded market data (the sample in data/ stays in the repo)
+/price.csv
+
+# editor and OS files
+.DS_Store
+Thumbs.db

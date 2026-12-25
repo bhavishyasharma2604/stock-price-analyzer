@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stock Price Analyzer</title>
+<meta name="description" content="Upload a historical price CSV and chart the closing price with SMA and EMA, plus volatility and maximum drawdown. Runs entirely in your browser.">
+<meta property="og:title" content="Stock Price Analyzer">
+<meta property="og:description" content="Upload a price CSV and get a live chart with SMA, EMA, volatility and maximum drawdown. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>Stock Price Analyzer</h1>
+  <p class="sub">Upload a historical price CSV (NSE or Yahoo Finance format) to chart the closing price with its simple and exponential moving averages.</p>
+
+  <div class="card" id="drop">
+    <div class="row">
+      <div><label class="btn" for="file">Choose CSV file</label><input type="file" id="file" accept=".csv,text/csv" hidden></div>
+      <button class="btn ghost" id="sampleBtn" type="button">Use sample data</button>
+      <div class="fld"><span>SMA window</span><input type="number" id="wSma" value="20" min="2" step="1"></div>
+      <div class="fld"><span>EMA window</span><input type="number" id="wEma" value="20" min="2" step="1"></div>
+    </div>
+    <p class="msg" id="msg">Drop a file here or choose one. It is read in your browser and never uploaded.</p>
+  </div>
+
+  <div id="out" hidden>
+    <div class="stats" id="stats" style="margin-bottom:16px"></div>
+    <div class="card">
+      <h2>Closing price with SMA and EMA</h2>
+      <div class="chartbox"><canvas id="chart"></canvas></div>
+      <p class="note">Click a legend entry to show or hide a line. The SMA starts once enough days exist to fill its window.</p>
+    </div>
+    <div class="card">
+      <h2>Last 10 trading days</h2>
+      <div class="tw"><table id="tbl"></table></div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
